@@ -126,11 +126,9 @@ const MovieDetailsScreen = ({ route, navigation }: any) => {
     .map(l => l.english_name)
     .join(', ');
 
-  console.log("Movie", movie?.key)
-
   return (
     <View style={styles.root}>
-      <SafeAreaView>
+      <SafeAreaView style={{ flex: 1}}>
         <View style={styles.playerWrapper}>
           <YoutubePlayer
             height={220}

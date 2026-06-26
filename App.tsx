@@ -36,7 +36,6 @@ function BottomTabs() {
   const [modalState, setModalState] = useState(false);
 
   const handleLogout = () => {
-    console.log("handle logout")
     storage.clearAll();
     setModalState(false);
     navigation.replace('Signin')
@@ -99,7 +98,7 @@ function BottomTabs() {
 
       <ProfileBottomSheet
         visible={sheetVisible}
-        onClose={() => { setSheetVisible(false)}}
+        onClose={() => { setSheetVisible(false) }}
         setModalState={setModalState}
       />
 
@@ -115,8 +114,10 @@ function BottomTabs() {
   );
 }
 
+const userLoggedIn = storage.getBoolean("login") ? storage.getBoolean("login") : false;
+
 const RootStack = createNativeStackNavigator({
-  initialRouteName: 'Signin',
+  initialRouteName: userLoggedIn ? "MainTabs" : 'Signin',
   screenOptions: {
     header: () => <AppHeader />,
   },
@@ -139,25 +140,9 @@ function App() {
   return (
     <SafeAreaProvider>
       <StatusBar barStyle="light-content" />
-      <AppContent />
+      <Navigation />
     </SafeAreaProvider>
   );
 }
-
-function AppContent() {
-  const _insets = useSafeAreaInsets();
-
-  return (
-    <View style={styles.container}>
-      <Navigation />
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-});
 
 export default App;

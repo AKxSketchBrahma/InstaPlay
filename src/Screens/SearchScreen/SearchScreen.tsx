@@ -11,7 +11,7 @@ import {
   Keyboard,
 } from "react-native";
 import { Ionicons } from '@react-native-vector-icons/ionicons';
-import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useSafeAreaInsets, SafeAreaView } from "react-native-safe-area-context";
 import { MOVIE_DB_API_KEY } from "../../constants";
 
 
@@ -177,15 +177,11 @@ const SearchScreen = ({ navigation }: any) => {
   );
 };
 
-// ─── Styles ───────────────────────────────────────────────────────────────────
-
 const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#0C111B",
   },
-
-  // ── Search bar ──
   searchBar: {
     flexDirection: "row",
     alignItems: "center",
@@ -202,18 +198,16 @@ const styles = StyleSheet.create({
     color: "#FFFFFF",
     fontSize: 15,
     fontWeight: "400",
-    padding: 0, // remove default Android padding
+    padding: 0,
   },
   searchIcon: {
     marginLeft: 8,
   },
-
-  // ── Centered empty / no-results states ──
   centeredState: {
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
-    paddingBottom: 60, // offset visually above the tab bar
+    paddingBottom: 60,
   },
   stateImage: {
     width: 180,
@@ -226,7 +220,6 @@ const styles = StyleSheet.create({
     fontWeight: "500",
   },
 
-  // ── Results ──
   listContent: {
     paddingHorizontal: 12,
     paddingTop: 8,

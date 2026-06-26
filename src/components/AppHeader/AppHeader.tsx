@@ -15,13 +15,13 @@ export default function AppHeader() {
 
 const styles = StyleSheet.create({
     container: {
-        height: 88,
+        height: 70,
         backgroundColor: '#30496D',
         justifyContent: 'center',
         paddingHorizontal: 20,
     },
     logo: {
-        marginTop: 30,
+        marginTop: 20,
         width: 120,
         height: 50,
     },

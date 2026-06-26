@@ -16,6 +16,7 @@ import {
 
 import MovieCard from "../../components/MovieCard/MovieCard";
 import { IMAGE_BASE_URL, MOVIE_DB_API_KEY } from "../../constants";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 const HomeScreen = () => {
     const [movies, setMovies] = useState<any[]>([]);
@@ -143,7 +144,7 @@ const HomeScreen = () => {
     const heroMovie = movies[0];
 
     return (
-        <View style={styles.container}>
+        <SafeAreaView style={styles.container}>
             <FlatList
                 data={movies}
                 keyExtractor={(item) =>
@@ -188,7 +189,7 @@ const HomeScreen = () => {
                     />
                 }
             />
-        </View>
+        </SafeAreaView>
     );
 };
 

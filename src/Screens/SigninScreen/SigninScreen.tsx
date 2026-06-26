@@ -12,7 +12,6 @@ const SigninScreen = () => {
         username: "",
         password: ""
     });
-    const [isFocused, setIsFocused] = useState<boolean>(false);
 
     const LoginClickHandler = async () => {
         if (userDetails.username.trim() === "" || userDetails.password.trim() === "") {
@@ -48,10 +47,12 @@ const SigninScreen = () => {
                         })
                     });
                     storage.set("user", JSON.stringify(userDetails))
-                    navigate.navigate("MainTabs");
+                    storage.set("login", true)
+                    navigate.replace("MainTabs");
                     return;
                 }
-                navigate.navigate("MainTabs");
+                storage.set("login", true)
+                navigate.replace("MainTabs");
             }
         } catch (error) {
             console.log("Error in LoginClickHandler: ", error);
